@@ -3,7 +3,6 @@ function tokenize(text) {
     const normalized = text.replace(/,/g, "")
     const words = normalized.split(' ').map((word) => word.trim())
     
-    console.log(words)
     for(const word of words){
 
        if(/^\d+h(\d{2})?$/.test(word)){
@@ -54,7 +53,6 @@ function tokenize(text) {
        }
     }
 
-    console.log(tokens)
     return tokens
 }
 

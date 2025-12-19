@@ -213,4 +213,4 @@ describe("Should tokenize", () => {
 
   });
 
-});;
+});

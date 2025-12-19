@@ -1,3 +1,6 @@
+const { tokenize } = require("./tokenizer")
+const { parse } = require("./parser")
+
   const emptyWeek = {
     monday: null,
     tuesday: null,
@@ -10,6 +13,7 @@
   };
 
 function parseOpeningHours(text) {
+  const tokens = tokenize(text) 
   return emptyWeek
 }
 
