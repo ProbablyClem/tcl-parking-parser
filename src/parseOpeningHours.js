@@ -43,7 +43,6 @@ function applyRange(week, { dayOpen, dayClose, hourOpen, hourClose }) {
   const normalizedHourClose = hourClose;
   
   if (startIndex <= endIndex) {
-    // Normal range (e.g., lundi to vendredi)
     for (let i = startIndex; i <= endIndex; i++) {
       week[days[i]] = {
         ouverture: normalizedHourOpen,
@@ -51,7 +50,6 @@ function applyRange(week, { dayOpen, dayClose, hourOpen, hourClose }) {
       };
     }
   } else {
-    // Wrapping range (e.g., dimanche to jeudi)
     for (let i = startIndex; i < days.length; i++) {
       week[days[i]] = {
         ouverture: normalizedHourOpen,
