@@ -46,6 +46,11 @@ function tokenize(text) {
             type: 'DIMANCHE'
         })
        }
+       else if(/^Fermé$/.test(word)){
+        tokens.push({
+            type: 'FERME'
+        })
+       }
        else if(/^fériés?$/.test(word)){
         tokens.push({
             type: 'FERIE'

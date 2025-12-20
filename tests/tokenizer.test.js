@@ -46,6 +46,9 @@ describe("Should tokenize", () => {
             type: 'VENDREDI'
         },
         {
+            type: 'FERME'
+        },
+        {
             type: 'SAMEDI'
         },
         {
@@ -137,6 +140,9 @@ describe("Should tokenize", () => {
             type: 'SAMEDI'
         },
         {
+            type: 'FERME'
+        },
+        {
             type: 'DIMANCHE'
         },
         {
@@ -180,6 +186,9 @@ describe("Should tokenize", () => {
             type: 'SAMEDI'
         },
         {
+            type: 'FERME'
+        },
+        {
             type: 'DIMANCHE'
         },
         {
@@ -208,7 +217,7 @@ describe("Should tokenize", () => {
         },
         {
             type: 'DIMANCHE'
-        },
+        }
     ]);
 
   });

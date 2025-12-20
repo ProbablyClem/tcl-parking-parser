@@ -50,6 +50,9 @@ describe("Should parse", () => {
             type: 'VENDREDI'
         },
         {
+            type: 'FERME'
+        },
+        {
             type: 'SAMEDI'
         },
         {
@@ -165,6 +168,9 @@ describe("Should parse", () => {
             type: 'SAMEDI'
         },
         {
+            type: 'FERME'
+        },
+        {
             type: 'DIMANCHE'
         },
         {
@@ -227,6 +233,9 @@ describe("Should parse", () => {
         },
         {
             type: 'SAMEDI'
+        },
+        {
+            type: 'FERME'
         },
         {
             type: 'DIMANCHE'
