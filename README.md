@@ -44,15 +44,77 @@ Ouvert de 4h30 à 1h00, du lundi au dimanche
 
 ## Expected Output
 
+The parser returns a structured object with the following format:
+
 ```js
 {
-  monday:    { open: "04:30", close: "01:00" },
-  tuesday:   { open: "04:30", close: "01:00" },
-  wednesday: { open: "04:30", close: "01:00" },
-  thursday:  { open: "04:30", close: "01:00" },
-  friday:    { open: "04:30", close: "03:00" },
-  saturday:  { open: "12:00", close: "03:00" },
-  sunday:    null,
-  holidays:  null
+  LUNDI: { ouverture: "4h30", fermeture: "1h00" },
+  MARDI: { ouverture: "4h30", fermeture: "1h00" },
+  MERCREDI: { ouverture: "4h30", fermeture: "1h00" },
+  JEUDI: { ouverture: "4h30", fermeture: "1h00" },
+  VENDREDI: { ouverture: "4h30", fermeture: "3h00" },
+  SAMEDI: { ouverture: "12h00", fermeture: "3h00" },
+  DIMANCHE: null,
+  FERIE: false
 }
 ```
+
+### Format Rules
+
+- **Day keys**: `LUNDI`, `MARDI`, `MERCREDI`, `JEUDI`, `VENDREDI`, `SAMEDI`, `DIMANCHE`
+- **Open days**: Object with `ouverture` (opening time) and `fermeture` (closing time)
+- **Closed days**: `null`
+- **Public holidays**: Boolean flag `FERIE` (true if closed on public holidays)
+- **Hour normalization**: Hours are automatically normalized (e.g., `"1h"` → `"1h00"`)
+
+## Usage
+
+```js
+const { parseOpeningHours } = require("./parseOpeningHours");
+
+const text = "Ouvert de 4h30 à 1h00, du lundi au dimanche";
+const result = parseOpeningHours(text);
+
+console.log(result);
+// Output:
+// {
+//   LUNDI: { ouverture: "4h30", fermeture: "1h00" },
+//   MARDI: { ouverture: "4h30", fermeture: "1h00" },
+//   MERCREDI: { ouverture: "4h30", fermeture: "1h00" },
+//   JEUDI: { ouverture: "4h30", fermeture: "1h00" },
+//   VENDREDI: { ouverture: "4h30", fermeture: "1h00" },
+//   SAMEDI: { ouverture: "4h30", fermeture: "1h00" },
+//   DIMANCHE: { ouverture: "4h30", fermeture: "1h00" },
+//   FERIE: false
+// }
+```
+
+## Architecture
+
+The parser is composed of three main components:
+
+1. **Tokenizer** (`tokenizer.js`): Converts raw text into tokens (HOUR, day names, keywords)
+2. **Parser** (`parser.js`): Transforms tokens into structured nodes (RANGE, DAY, FERIE)
+3. **parseOpeningHours** (`parseOpeningHours.js`): Applies nodes to generate the final weekly schedule
+
+### Pipeline
+
+```
+Raw text → Tokenizer → Tokens → Parser → Nodes → parseOpeningHours → Weekly schedule
+```
+
+## Testing
+
+Run the test suite with Jest:
+
+```bash
+npm test
+```
+
+The test suite covers:
+
+- Simple day ranges (lundi au dimanche)
+- Complex schedules (different hours per day)
+- Closed days and public holidays
+- Hour normalization
+- Week wrapping (e.g., dimanche au jeudi)
