@@ -126,7 +126,7 @@ describe("Should parse", () => {
     ])
   });
 
-  test("Parse réneau spécifique le samedi", () => {
+  test("Parse créneau spécifique le samedi", () => {
     const result = parse([
         {
             type: 'HOUR',
